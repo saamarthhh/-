@@ -2,7 +2,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Glow Up Quest | พัฒนาการวัยรุ่น ม.2</title>
+    <title>Teenager Quest - เกมพัฒนาการวัยรุ่น</title>
     <style>
         :root {
             --primary: #6c5ce7;
@@ -14,199 +14,186 @@
         body {
             font-family: 'Sarabun', sans-serif;
             background-color: var(--bg);
+            margin: 0;
             display: flex;
             justify-content: center;
-            padding: 20px;
-            margin: 0;
+            align-items: center;
+            min-height: 100vh;
         }
 
-        .game-container {
-            width: 100%;
-            max-width: 800px;
+        #game-container {
             background: white;
+            width: 90%;
+            max-width: 800px;
             padding: 30px;
             border-radius: 20px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-        }
-
-        h1 { text-align: center; color: var(--primary); }
-
-        /* Progress Bar */
-        .progress-container {
-            height: 10px;
-            background: #eee;
-            border-radius: 5px;
-            margin-bottom: 20px;
-        }
-        #progress {
-            height: 100%;
-            width: 0%;
-            background: var(--primary);
-            border-radius: 5px;
-            transition: 0.5s;
-        }
-
-        .mission { display: none; }
-        .active { display: block; }
-
-        /* Mission 1 Styling */
-        .drop-zone-container { display: flex; gap: 20px; justify-content: center; }
-        .drop-zone {
-            border: 2px dashed var(--secondary);
-            padding: 15px;
-            width: 45%;
-            min-height: 200px;
-            border-radius: 10px;
-        }
-        .item {
-            background: var(--secondary);
-            color: white;
-            padding: 10px;
-            margin: 5px;
-            cursor: grab;
-            border-radius: 5px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
             text-align: center;
         }
 
-        /* Mission 2 Styling */
-        .calculator { background: #f9f9f9; padding: 20px; border-radius: 10px; }
-        input { padding: 10px; width: 80px; margin: 10px; }
+        .hidden { display: none; }
 
         .btn {
             background: var(--primary);
             color: white;
             border: none;
             padding: 12px 25px;
-            border-radius: 25px;
+            border-radius: 10px;
             cursor: pointer;
-            display: block;
-            margin: 20px auto;
-            font-size: 16px;
+            font-size: 1.1rem;
+            transition: 0.3s;
+            margin: 10px;
         }
-        .btn:hover { opacity: 0.9; }
+
+        .btn:hover { background: var(--secondary); }
+
+        .input-group { margin: 20px 0; }
+
+        input {
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            width: 100px;
+        }
+
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .card {
+            border: 2px solid #eee;
+            padding: 15px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .card:hover { border-color: var(--primary); }
+
+        #result-box {
+            padding: 20px;
+            background: #e1f5fe;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
     </style>
 </head>
 <body>
 
-<div class="game-container">
-    <h1>🧬 Glow Up Quest</h1>
-    <div class="progress-container"><div id="progress"></div></div>
-
-    <!-- Mission 1: (K) Understanding Changes -->
-    <div id="m1" class="mission active">
-        <h3>ภารกิจที่ 1: แยกแยะการเปลี่ยนแปลง (K)</h3>
-        <p>ลากการเปลี่ยนแปลงร่างกายไปใส่ในกล่องเพศให้ถูกต้อง:</p>
-        <div id="items-pool" style="display:flex; flex-wrap: wrap; margin-bottom: 20px;">
-            <div class="item" draggable="true" id="i1" data-target="male">เสียงแตกหนุ่ม</div>
-            <div class="item" draggable="true" id="i2" data-target="female">เริ่มมีประจำเดือน</div>
-            <div class="item" draggable="true" id="i3" data-target="both">สิวขึ้น/กลิ่นตัว</div>
-            <div class="item" draggable="true" id="i4" data-target="female">สะโพกผาย</div>
-            <div class="item" draggable="true" id="i5" data-target="male">ไหล่กว้างขึ้น</div>
-        </div>
-        <div class="drop-zone-container">
-            <div class="drop-zone" id="male-zone" ondrop="drop(event)" ondragover="allowDrop(event)">
-                <h4>ชาย</h4>
-            </div>
-            <div class="drop-zone" id="female-zone" ondrop="drop(event)" ondragover="allowDrop(event)">
-                <h4>หญิง</h4>
-            </div>
-        </div>
-        <button class="btn" onclick="checkM1()">ตรวจคำตอบ</button>
+<div id="game-container">
+    <!-- หน้าแรก -->
+    <div id="screen-start">
+        <h1>🌟 Teenager Quest 🌟</h1>
+        <p>ยินดีต้อนรับสู่บทเรียนเกม เรื่องการเปลี่ยนแปลงของวัยรุ่น (ม.2)</p>
+        <button class="btn" onclick="nextScreen('screen-k')">เริ่มการผจญภัย</button>
     </div>
 
-    <!-- Mission 2: (P) Growth Standard -->
-    <div id="m2" class="mission">
-        <h3>ภารกิจที่ 2: สำรวจมาตรฐานร่างกาย (P)</h3>
-        <div class="calculator">
-            <p>กรอกข้อมูลเพื่อประเทียบกับเกณฑ์มาตรฐาน (จำลอง):</p>
-            น้ำหนัก: <input type="number" id="weight" placeholder="kg"> 
-            ส่วนสูง: <input type="number" id="height" placeholder="cm">
-            <button class="btn" onclick="calculateBMI()">วิเคราะห์ดัชนีมวลกาย</button>
-            <div id="bmi-result" style="text-align: center; font-weight: bold; margin-top: 10px;"></div>
+    <!-- Phase 1: Knowledge (K) -->
+    <div id="screen-k" class="hidden">
+        <h2>ขั้นที่ 1: ร่างกายที่เปลี่ยนไป (K)</h2>
+        <p>เลือกการเปลี่ยนแปลงที่เกิดขึ้นในวัยรุ่นให้ถูกต้อง</p>
+        <div class="card-container">
+            <div class="card" onclick="checkK(true, 'เสียงแตกหนุ่ม/มีประจำเดือน')">เสียงเปลี่ยน/มีประจำเดือน</div>
+            <div class="card" onclick="checkK(true, 'สิวและกลิ่นตัว')">มีสิว/กลิ่นตัว</div>
+            <div class="card" onclick="checkK(false, 'ฟันน้ำนมเริ่มหลุด')">ฟันน้ำนมหลุด</div>
+            <div class="card" onclick="checkK(true, 'ส่วนสูงเพิ่มขึ้นอย่างรวดเร็ว')">ตัวสูงขึ้นรวดเร็ว</div>
         </div>
-        <button class="btn" onclick="nextMission(3)" id="m2-next" style="display:none;">ไปต่อภารกิจสุดท้าย</button>
+        <p id="k-feedback"></p>
+        <button id="btn-next-p" class="btn hidden" onclick="nextScreen('screen-p')">ไปต่อที่การสำรวจร่างกาย</button>
     </div>
 
-    <!-- Mission 3: (A) Acceptance & Care -->
-    <div id="m3" class="mission">
-        <h3>ภารกิจสุดท้าย: สัญญาใจดูแลตัวเอง (A)</h3>
-        <p>การเปลี่ยนแปลงเป็นเรื่องธรรมชาติ คุณพร้อมจะดูแลตัวเองอย่างไร?</p>
-        <div style="text-align: left; padding: 0 50px;">
-            <input type="checkbox" class="a-check"> ออกกำลังกายสม่ำเสมอ<br>
-            <input type="checkbox" class="a-check"> พักผ่อนให้เพียงพอ 8-10 ชม.<br>
-            <input type="checkbox" class="a-check"> กินอาหารครบ 5 หมู่<br>
-            <input type="checkbox" class="a-check"> ยอมรับและภูมิใจในรูปร่างตัวเอง
+    <!-- Phase 2: Practice (P) -->
+    <div id="screen-p" class="hidden">
+        <h2>ขั้นที่ 2: สำรวจมาตรฐานการเติบโต (P)</h2>
+        <p>ลองคำนวณค่าดัชนีมวลกาย (BMI) ของคุณ</p>
+        <div class="input-group">
+            น้ำหนัก (กก.): <input type="number" id="weight" placeholder="50"> 
+            ส่วนสูง (ซม.): <input type="number" id="height" placeholder="160">
         </div>
-        <button class="btn" onclick="finishGame()">จบภารกิจและรับเกียรติบัตร</button>
+        <button class="btn" onclick="calculateBMI()">คำนวณและเทียบเกณฑ์</button>
+        <div id="result-box" class="hidden">
+            <h3>ผลลัพธ์ของคุณคือ: <span id="bmi-value"></span></h3>
+            <p>เกณฑ์: <strong id="bmi-status"></strong></p>
+            <p><small>*อ้างอิงตามเกณฑ์มาตรฐานกรมอนามัยสำหรับวัยรุ่น</small></p>
+            <button class="btn" onclick="nextScreen('screen-a')">ถัดไป: การดูแลตัวเอง</button>
+        </div>
     </div>
 
-    <!-- Result Page -->
-    <div id="result" class="mission">
-        <h2 style="color: var(--success);">ยินดีด้วย! คุณผ่านภารกิจแล้ว</h2>
-        <p>คุณมีความเข้าใจในการเปลี่ยนแปลงของร่างกายและรู้วิธีการดูแลตนเองอย่างถูกต้อง</p>
-        <button class="btn" onclick="location.reload()">เริ่มใหม่</button>
+    <!-- Phase 3: Attitude (A) -->
+    <div id="screen-a" class="hidden">
+        <h2>ขั้นที่ 3: รักและภูมิใจในตัวเอง (A)</h2>
+        <p>เลือกวิธีดูแลตัวเองที่สำคัญที่สุดเมื่อร่างกายเปลี่ยนแปลง</p>
+        <div class="card-container">
+            <div class="card" onclick="finishGame('รักษาความสะอาดและพักผ่อนให้เพียงพอ')">ดูแลความสะอาดร่างกาย</div>
+            <div class="card" onclick="finishGame('เลือกทานอาหารที่มีประโยชน์')">เลือกกินอาหารที่มีประโยชน์</div>
+            <div class="card" onclick="finishGame('ยอมรับและเข้าใจธรรมชาติของตนเอง')">ยอมรับความต่างของเพื่อน</div>
+        </div>
+    </div>
+
+    <!-- หน้าสรุป -->
+    <div id="screen-end" class="hidden">
+        <h2 style="color: var(--success);">ยินดีด้วย! คุณคือวัยรุ่นคุณภาพ</h2>
+        <div id="summary-text"></div>
+        <br>
+        <button class="btn" onclick="location.reload()">เล่นใหม่อีกครั้ง</button>
     </div>
 </div>
 
 <script>
-    // Mission 1: Drag & Drop Logic
-    function allowDrop(ev) { ev.preventDefault(); }
-    function drag(ev) { ev.dataTransfer.setData("text", ev.target.id); }
-    
-    document.querySelectorAll('.item').forEach(item => {
-        item.addEventListener('dragstart', drag);
-    });
+    let scoreK = 0;
 
-    function drop(ev) {
-        ev.preventDefault();
-        var data = ev.dataTransfer.getData("text");
-        if (ev.target.classList.contains('drop-zone')) {
-            ev.target.appendChild(document.getElementById(data));
+    function nextScreen(id) {
+        document.querySelectorAll('#game-container > div').forEach(div => div.classList.add('hidden'));
+        document.getElementById(id).classList.remove('hidden');
+    }
+
+    function checkK(isCorrect, text) {
+        const feedback = document.getElementById('k-feedback');
+        if(isCorrect) {
+            feedback.innerHTML = `✅ ถูกต้อง! <b>${text}</b> คือการเปลี่ยนแปลงของวัยรุ่น`;
+            feedback.style.color = "green";
+            scoreK++;
+        } else {
+            feedback.innerHTML = `❌ ยังไม่ใช่จ้า <b>${text}</b> เป็นช่วงวัยเด็กตอนต้น`;
+            feedback.style.color = "red";
         }
+        if(scoreK >= 2) document.getElementById('btn-next-p').classList.remove('hidden');
     }
 
-    function checkM1() {
-        // ในระบบจริงควรเช็ค id ของ item ในแต่ละ zone
-        alert("ยอดเยี่ยม! คุณจำแนกการเปลี่ยนแปลงเบื้องต้นได้ถูกต้อง");
-        nextMission(2);
-    }
-
-    // Mission 2: BMI Logic
     function calculateBMI() {
-        let h = document.getElementById('height').value / 100;
-        let w = document.getElementById('weight').value;
-        if(h > 0 && w > 0) {
-            let bmi = (w / (h * h)).toFixed(1);
+        const w = parseFloat(document.getElementById('weight').value);
+        const h = parseFloat(document.getElementById('height').value) / 100;
+        
+        if(w > 0 && h > 0) {
+            const bmi = (w / (h * h)).toFixed(1);
             let status = "";
-            if(bmi < 18.5) status = "เริ่มผอมไปนิด ต้องทานอาหารที่มีประโยชน์เพิ่มนะ";
-            else if(bmi < 23) status = "สมส่วนตามเกณฑ์! รักษามาตรฐานนี้ไว้";
-            else status = "เริ่มเกินเกณฑ์มาตรฐาน ลองขยับร่างกายให้มากขึ้นนะ";
             
-            document.getElementById('bmi-result').innerHTML = `BMI ของคุณคือ ${bmi} <br> สรุป: ${status}`;
-            document.getElementById('m2-next').style.display = "block";
+            // เกณฑ์โดยประมาณสำหรับวัยรุ่น ม.2
+            if(bmi < 18.5) status = "ผอม (ควรทานอาหารที่มีสารอาหารครบถ้วน)";
+            else if(bmi < 23) status = "สมส่วน (เยี่ยมมาก! รักษามาตรฐานนี้ไว้)";
+            else if(bmi < 25) status = "เริ่มอ้วน (ควรออกกำลังกายสม่ำเสมอ)";
+            else status = "อ้วน (ควรปรึกษาผู้เชี่ยวชาญด้านโภชนาการ)";
+
+            document.getElementById('bmi-value').innerText = bmi;
+            document.getElementById('bmi-status').innerText = status;
+            document.getElementById('result-box').classList.remove('hidden');
         } else {
             alert("กรุณากรอกข้อมูลให้ครบถ้วน");
         }
     }
 
-    // Navigation
-    function nextMission(m) {
-        document.querySelectorAll('.mission').forEach(div => div.classList.remove('active'));
-        document.getElementById('m' + m).classList.add('active');
-        document.getElementById('progress').style.width = (m/3 * 100) + "%";
-    }
-
-    function finishGame() {
-        let checks = document.querySelectorAll('.a-check:checked');
-        if(checks.length < 2) {
-            alert("เลือกสิ่งที่ตั้งใจจะทำเพื่อสุขภาพอย่างน้อย 2 ข้อนะครับ");
-        } else {
-            document.querySelectorAll('.mission').forEach(div => div.classList.remove('active'));
-            document.getElementById('result').classList.add('active');
-            document.getElementById('progress').style.width = "100%";
-        }
+    function finishGame(choice) {
+        nextScreen('screen-end');
+        document.getElementById('summary-text').innerHTML = `
+            <p>คุณเข้าใจว่า: <b>การเปลี่ยนแปลงเป็นเรื่องธรรมชาติ</b></p>
+            <p>และคุณเลือกที่จะ: <b>${choice}</b></p>
+            <p>การเติบโตไม่ใช่แค่เรื่องร่างกาย แต่คือการเรียนรู้ที่จะรักและดูแลตัวเองในเวอร์ชันที่กำลังเปลี่ยนแปลงไปทุกวัน</p>
+        `;
     }
 </script>
 
 </body>
+</html>
 </html>
